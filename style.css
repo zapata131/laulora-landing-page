@@ -690,7 +690,8 @@ footer {
   border-bottom: 1px solid var(--line);
 }
 
-.guide-index a {
+.guide-index li > a,
+.guide-index .row {
   display: grid;
   grid-template-columns: 48px minmax(0, 320px) minmax(0, 1fr) 24px;
   align-items: baseline;
@@ -701,13 +702,13 @@ footer {
   transition: background-color 150ms var(--ease);
 }
 
-.guide-index a:hover {
+.guide-index li > a:hover {
   background: var(--raised);
   border-radius: 12px;
   border-top-color: transparent;
 }
 
-.guide-index li:hover + li a {
+.guide-index li:hover + li > a {
   border-top-color: transparent;
 }
 
@@ -730,9 +731,42 @@ footer {
   transition: transform 150ms var(--ease), color 150ms var(--ease);
 }
 
-.guide-index a:hover .arrow {
+.guide-index li > a:hover .arrow {
   color: var(--accent);
   transform: translateX(4px);
+}
+
+/* Contact page reuses the index rows, without numbers */
+.guide-index.contact-list li > a,
+.guide-index.contact-list .row {
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: center;
+  min-height: 80px;
+}
+
+.guide-index.contact-list .desc {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+@media (max-width: 767.98px) {
+  .guide-index.contact-list li > a,
+  .guide-index.contact-list .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .guide-index.contact-list .desc {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .guide-index.contact-list .arrow,
+  .guide-index.contact-list .btn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 
 .hostel-section {
@@ -1353,7 +1387,7 @@ footer {
     gap: 40px;
   }
 
-  .guide-index a {
+  .guide-index li > a {
     grid-template-columns: 32px minmax(0, 1fr) 24px;
     gap: 4px 16px;
   }

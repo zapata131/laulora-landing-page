@@ -183,3 +183,17 @@ window.addEventListener("beforeprint", () => {
         el.textContent = `${el.dataset.mailUser}@${el.dataset.mailHost}`;
     });
 });
+
+// Contact page: the address is only written into the page when someone asks for it.
+const mailReveal = document.getElementById("mail-reveal");
+if (mailReveal) {
+    mailReveal.addEventListener("click", () => {
+        const address = `${mailReveal.dataset.mailUser}@${mailReveal.dataset.mailHost}`;
+        const link = document.createElement("a");
+        link.href = `mailto:${address}`;
+        link.className = "text-link";
+        link.textContent = address;
+        document.getElementById("mail-slot").replaceChildren(link);
+        mailReveal.remove();
+    });
+}

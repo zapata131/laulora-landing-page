@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Laura Navarro Lora</title>
+    <!-- Assets -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta name="description" content="How to get in touch with Laura Navarro Lora.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://laulora.com/contact.html">
+    <meta property="og:title" content="Contact | Laura Navarro Lora">
+    <meta property="og:description" content="How to get in touch with Laura Navarro Lora.">
+    <meta property="og:image" content="https://laulora.com/img/laura-small.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Laura Navarro Lora</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">About</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="munich/index.html">Munich Guide</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <header class="page-head">
+            <h1>Get <span class="pen-underline">in touch</span></h1>
+            <p>Message me on LinkedIn or Instagram, or write me an email.</p>
+        </header>
+
+        <ul class="guide-index contact-list">
+            <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/" target="_blank" rel="noopener">
+                    <span class="title">LinkedIn</span>
+                    <span class="desc">Laura Navarro Lora</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="https://www.instagram.com/laura.n.lora/" target="_blank" rel="noopener">
+                    <span class="title">Instagram</span>
+                    <span class="desc">@laura.n.lora</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li>
+                <div class="row">
+                    <span class="title">Email</span>
+                    <span class="desc" id="mail-slot" aria-live="polite">Hidden so it doesn't end up on spam lists</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="mail-reveal" data-mail-user="navarlau" data-mail-host="gmail.com">Show email</button>
+                </div>
+            </li>
+        </ul>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <p>Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="scrips.js"></script>
+</body>
+</html>
