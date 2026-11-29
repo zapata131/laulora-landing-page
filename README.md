@@ -30,7 +30,7 @@ This repository contains the source code for [laulora.com](https://laulora.com).
 -   **CSS3**: Custom styles using CSS Variables for theme management.
 -   **JavaScript (Vanilla)**: Theme toggling, interactive animations, and easter eggs.
 -   **Leaflet.js**: Powering interactive, high-performance maps with custom markers.
--   **Font Awesome**: Integrated via CDN for high-quality iconography.
+-   **Icons**: A handful of inline line icons defined in `style.css` (no icon library).
 -   **Google Fonts**: Instrument Sans, Newsreader, and Quicksand (kawaii theme only).
 
 ---

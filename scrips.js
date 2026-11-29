@@ -40,11 +40,11 @@ function updateThemeIcon(theme) {
     themeIcon.className = "";
 
     if (theme === "dark") {
-        themeIcon.className = "fa-solid fa-sun";
+        themeIcon.className = "icon icon-sun";
     } else if (theme === "kawaii") {
-        themeIcon.className = "fa-solid fa-cat";
+        themeIcon.className = "icon icon-cat";
     } else {
-        themeIcon.className = "fa-solid fa-moon";
+        themeIcon.className = "icon icon-moon";
     }
 
 }
@@ -164,7 +164,7 @@ window.addEventListener("load", () => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "show-on-map";
-        btn.innerHTML = '<i class="fa-solid fa-location-dot"></i> Show on map';
+        btn.innerHTML = '<i class="icon icon-pin" aria-hidden="true"></i> Show on map';
         btn.addEventListener("click", () => {
             mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
             map.setView(marker.getLatLng(), Math.max(map.getZoom(), window.guideFocusZoom || 15), { animate: true });
