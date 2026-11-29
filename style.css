@@ -46,9 +46,11 @@
   --gutter: 32px;
   --nav-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #161513;
   --surface: #1c1a18;
   --raised: #262421;

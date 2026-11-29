@@ -76,8 +76,9 @@ The site supports three high-fidelity visual modes with persistent state:
 ├── index.html          # Main landing page
 ├── resume.html         # Professional resume page
 ├── contact.html        # Contact page (email revealed on click)
+├── 404.html            # Page-not-found page (root-relative links)
 ├── style.css           # Global design system & theme variables
-└── scrips.js           # Core interactivity engine
+└── scripts.js           # Core interactivity engine
 ```
 
 ---

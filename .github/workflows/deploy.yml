@@ -20,3 +20,12 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         server-dir: ./
+        # Only the website itself goes to the server.
+        # (Setting "exclude" replaces the action's defaults, so the .git and node_modules lines are repeated here.)
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/node_modules/**
+          .agent/**
+          README.md
+          **/.DS_Store

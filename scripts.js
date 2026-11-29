@@ -8,12 +8,21 @@ const themeToggle = document.getElementById("theme-toggle");
 const html = document.documentElement;
 const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
 
-// Initialize theme from storage or system preference
-const savedTheme = localStorage.getItem("theme");
-const initialTheme = savedTheme || "light";
+// Saved choice first, otherwise follow the device setting.
+// (An inline script in each page's <head> sets the same value before first paint.)
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const systemTheme = () => (systemDark.matches ? "dark" : "light");
+const initialTheme = localStorage.getItem("theme") || systemTheme();
 
 html.setAttribute("data-theme", initialTheme);
 updateThemeIcon(initialTheme);
+
+// Keep following the device while the visitor hasn't picked a theme themselves
+systemDark.addEventListener("change", () => {
+    if (localStorage.getItem("theme")) return;
+    html.setAttribute("data-theme", systemTheme());
+    updateThemeIcon(systemTheme());
+});
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -58,7 +67,7 @@ let eggTimeout;
 if (easterEgg) {
     easterEgg.addEventListener("click", () => {
         const currentTheme = html.getAttribute("data-theme");
-        const newTheme = currentTheme === "kawaii" ? (localStorage.getItem("theme") || "light") : "kawaii";
+        const newTheme = currentTheme === "kawaii" ? (localStorage.getItem("theme") || systemTheme()) : "kawaii";
 
         html.setAttribute("data-theme", newTheme);
         updateThemeIcon(newTheme);
@@ -153,6 +162,12 @@ window.addEventListener("load", () => {
             mapEl.classList.toggle("hide-marker-labels", map.getZoom() < window.guideLabelZoom);
         map.on("zoomend", toggleLabels);
         toggleLabels();
+    }
+
+    // Open with every marker in view instead of a fixed zoom
+    const bounds = L.latLngBounds(Object.values(markers).map(marker => marker.getLatLng()));
+    if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15, animate: false });
     }
 
     Object.entries(markers).forEach(([id, marker]) => {
