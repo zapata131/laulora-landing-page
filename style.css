@@ -1246,21 +1246,26 @@ footer {
   align-items: center;
 }
 
-/* A place circled in pen */
+/* Solid paper disc so the marker reads on top of a busy map */
 .marker-circle {
-  width: 32px;
-  height: 32px;
-  margin: 4px;
+  width: 34px;
+  height: 34px;
+  margin: 3px;
   flex: none;
-  background: rgba(6, 78, 59, 0.14);
-  border: 2.5px solid #064e3b;
-  border-radius: 48% 52% 50% 50% / 53% 47% 52% 48%;
-  transform: rotate(-8deg);
-  transition: background-color 150ms var(--ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdfbf7;
+  border: 2px solid #064e3b;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 150ms var(--ease);
 }
 
 .custom-emoji-marker:hover .marker-circle {
-  background: rgba(6, 78, 59, 0.3);
+  transform: scale(1.08);
 }
 
 .marker-label {
