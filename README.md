@@ -76,7 +76,7 @@ The site supports three high-fidelity visual modes with persistent state:
 ├── index.html          # Main landing page
 ├── resume.html         # Professional resume page
 ├── contact.html        # Contact page (email revealed on click)
-├── 404.html            # Page-not-found page (root-relative links)
+├── 404.shtml           # Page-not-found page; cPanel hosts serve this name automatically
 ├── style.css           # Global design system & theme variables
 └── scripts.js           # Core interactivity engine
 ```
