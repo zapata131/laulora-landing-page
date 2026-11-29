@@ -158,7 +158,7 @@ window.addEventListener("load", () => {
     Object.entries(markers).forEach(([id, marker]) => {
         const item = document.getElementById(id);
         if (!item) return;
-        const heading = item.querySelector("h3, h4");
+        const heading = item.querySelector("h2, h3");
         if (!heading) return;
 
         const btn = document.createElement("button");

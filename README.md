@@ -51,7 +51,7 @@ The site supports three high-fidelity visual modes with persistent state:
 
 
 ### 🕵️ Easter Eggs
--   **Kawaii Toggle**: Click the small star on the border of the photo in the Hero section to toggle Kawaii mode.
+-   **Kawaii Toggle**: Click the small star at the bottom right of the photo in the Hero section to toggle Kawaii mode.
 -   **Sparkle Trail**: Mouse movements in Kawaii mode generate interactive 🌸 and ✨ particles.
 
 ---
@@ -75,6 +75,7 @@ The site supports three high-fidelity visual modes with persistent state:
 │   └── shopping-and-groceries.html
 ├── index.html          # Main landing page
 ├── resume.html         # Professional resume page
+├── contact.html        # Contact page (email revealed on click)
 ├── style.css           # Global design system & theme variables
 └── scrips.js           # Core interactivity engine
 ```

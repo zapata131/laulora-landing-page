@@ -25,7 +25,7 @@
   --raised: #efe9df;
   --text: #1f1b16;
   --text-2: #5e554a;
-  --muted: #7b7266;
+  --muted: #6f665b;
   --line: rgba(31, 27, 22, 0.1);
   --line-strong: rgba(31, 27, 22, 0.24);
   --accent: #064e3b;
@@ -54,7 +54,7 @@
   --raised: #262421;
   --text: #efe9de;
   --text-2: #aaa398;
-  --muted: #8a847a;
+  --muted: #938d83;
   --line: rgba(239, 233, 222, 0.1);
   --line-strong: rgba(239, 233, 222, 0.24);
   --accent: #86c7ab;
@@ -109,6 +109,16 @@ h4 {
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
+}
+
+/* Sub-headings inside lists and the resume use the interface face */
+.guide-list-item h3,
+.guide-item > h3,
+.guide-item > div > h3,
+.experience-item h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-wrap: wrap;
 }
 
 strong {
@@ -481,34 +491,33 @@ footer {
   margin-top: 32px;
 }
 
-/* The portrait is a photo print lying on the counter */
+/* Round portrait with a thin paper rim */
 .hero-photo {
   position: relative;
   justify-self: end;
   width: 100%;
   max-width: 416px;
-  padding: 12px 12px 44px;
+  aspect-ratio: 1;
+  padding: 8px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 50%;
   box-shadow: var(--shadow-float);
-  transform: rotate(1.5deg);
 }
 
 .hero-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  height: 100%;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 50%;
 }
 
-/* Easter egg: a faint pencil star on the border of the print */
+/* Easter egg: a faint pencil star beside the portrait */
 .kawaii-trigger {
   position: absolute;
-  right: 8px;
-  bottom: 6px;
+  right: 0;
+  bottom: 0;
   width: 32px;
   height: 32px;
   display: flex;
@@ -625,7 +634,7 @@ footer {
   color: var(--text-2);
 }
 
-.resume-sidebar h3 {
+.resume-sidebar h2 {
   margin-bottom: 8px;
   font-family: var(--font-ui);
   font-size: 15px;
@@ -662,7 +671,7 @@ footer {
   grid-column: 2;
 }
 
-.experience-item h4 {
+.experience-item h3 {
   font-size: 18px;
   line-height: 26px;
 }
@@ -922,7 +931,7 @@ footer {
   padding-bottom: 48px;
 }
 
-.guide-item h3 {
+.guide-item h2 {
   margin-bottom: 16px;
   font-size: 30px;
   line-height: 36px;
@@ -938,8 +947,8 @@ footer {
   color: var(--text-2);
 }
 
-.guide-item > h4,
-.guide-item > div > h4 {
+.guide-item > h3,
+.guide-item > div > h3 {
   margin: 32px 0 12px;
   font-size: 18px;
   line-height: 26px;
@@ -973,7 +982,7 @@ footer {
   scroll-margin-top: 128px;
 }
 
-.guide-list-item h4 {
+.guide-list-item h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1003,7 +1012,7 @@ footer {
   color: var(--muted);
 }
 
-.guide-list-item h4 a,
+.guide-list-item h3 a,
 .gmaps-link {
   display: inline-flex;
   align-items: center;
@@ -1015,7 +1024,7 @@ footer {
   transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease);
 }
 
-.guide-list-item h4 a::after,
+.guide-list-item h3 a::after,
 .gmaps-link::after {
   content: "\f3c5";
   font-family: "Font Awesome 6 Free";
@@ -1024,7 +1033,7 @@ footer {
   color: var(--muted);
 }
 
-.guide-list-item h4 a:hover,
+.guide-list-item h3 a:hover,
 .gmaps-link:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
@@ -1543,7 +1552,7 @@ footer {
     padding: 40px 0;
   }
 
-  .guide-item h3 {
+  .guide-item h2 {
     font-size: 26px;
     line-height: 32px;
   }
@@ -1848,7 +1857,7 @@ footer {
     margin-right: 1% !important;
   }
 
-  .resume-sidebar h3 {
+  .resume-sidebar h2 {
     font-size: 10pt !important;
     font-weight: 600 !important;
     margin-bottom: 0.2rem !important;
@@ -1887,7 +1896,7 @@ footer {
     border-bottom: 1px solid #eee !important;
   }
 
-  .experience-item h4 {
+  .experience-item h3 {
     font-size: 11pt !important;
     line-height: 1.3 !important;
     font-weight: 600 !important;
