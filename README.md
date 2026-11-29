@@ -31,7 +31,7 @@ This repository contains the source code for [laulora.com](https://laulora.com).
 -   **JavaScript (Vanilla)**: Theme toggling, interactive animations, and easter eggs.
 -   **Leaflet.js**: Powering interactive, high-performance maps with custom markers.
 -   **Font Awesome**: Integrated via CDN for high-quality iconography.
--   **Google Fonts**: Inter, Playfair Display, and Quicksand.
+-   **Google Fonts**: Instrument Sans, Newsreader, and Quicksand (kawaii theme only).
 
 ---
 
@@ -40,7 +40,7 @@ This repository contains the source code for [laulora.com](https://laulora.com).
 ### 🌈 Advanced Theme Engine & UI
 The site supports three high-fidelity visual modes with persistent state:
 1.  **Light Mode**: Ultra-clean, professional design focusing on readability.
-2.  **Dark Mode**: A premium emerald and gold aesthetic with carefully tuned contrast.
+2.  **Dark Mode**: Warm dark neutrals with a soft green accent.
 3.  **Kawaii Mode**: A playful, animated easter egg theme featuring Sakura petals and sparkle trails.
 
 -   **Modular Design System**: Built with modern CSS Variables (custom properties) and a robust grid/flex-based layout.
@@ -51,7 +51,7 @@ The site supports three high-fidelity visual modes with persistent state:
 
 
 ### 🕵️ Easter Eggs
--   **Kawaii Toggle**: Triple-click the star icon next to the location in the Hero section to toggle Kawaii mode.
+-   **Kawaii Toggle**: Click the small star on the border of the photo in the Hero section to toggle Kawaii mode.
 -   **Sparkle Trail**: Mouse movements in Kawaii mode generate interactive 🌸 and ✨ particles.
 
 ---

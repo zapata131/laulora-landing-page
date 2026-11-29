@@ -18,7 +18,10 @@
   <link rel="icon" type="image/png" href="../favicon.png">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
+    <link rel="stylesheet" href="../style.css">
 
   <!-- Font Awesome -->
   <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
@@ -29,21 +32,21 @@
 </head>
 
 <body>
-  <nav>
+  <nav class="site-nav">
     <div class="nav-container">
-      <div class="logo"><a href="../index.html" style="color: inherit; text-decoration: none;">Laura Navarro
+      <div class="logo"><a href="../index.html">Laura Navarro
           Lora</a></div>
       <ul class="nav-links">
         <li><a href="../index.html">About</a></li>
         <li><a href="../resume.html">Resume</a></li>
         <li><a href="index.html" class="active">Munich Guide</a></li>
       </ul>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            </button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
         <i class="fa-solid fa-moon"></i>
       </button>
     </div>
@@ -56,8 +59,8 @@
 
   <header class="guide-header">
     <div class="container">
-      <a href="index.html" class="back-link">← Back to Munich Hub</a>
-      <h1>Day Trips from Munich</h1>
+      <a href="index.html" class="back-link">← Munich guide</a>
+      <h1>Day trips from Munich</h1>
       <p>If you're staying at Wombat's, you're a few minutes' walk from the Hauptbahnhof, where all of these trains leave
         from. Every trip on this page is covered by the Deutschlandticket (here's <a href="getting-around.html"
           class="text-link">how I'd get one</a>).</p>
@@ -67,24 +70,23 @@
   <nav class="guide-nav">
     <div class="container">
       <ul class="guide-nav-list">
-                <li><a href="getting-around.html" class="guide-nav-link">🚇 Transport</a></li>
-                <li><a href="essentials.html" class="guide-nav-link">📍 Essentials</a></li>
-                <li><a href="eat-and-drink.html" class="guide-nav-link">🍺 Eat & Drink</a></li>
-                <li><a href="museums.html" class="guide-nav-link">🏛️ Museums</a></li>
-                <li><a href="day-trips.html" class="guide-nav-link active">⛰️ Day Trips</a></li>
-                <li><a href="local-secrets.html" class="guide-nav-link">🤫 Secrets</a></li>
-                <li><a href="shopping-and-groceries.html" class="guide-nav-link">🛒 Shopping</a></li>
-      </ul>
+                <li><a href="getting-around.html" class="guide-nav-link"><span class="num">01</span> Transport</a></li>
+                <li><a href="essentials.html" class="guide-nav-link"><span class="num">02</span> Essentials</a></li>
+                <li><a href="eat-and-drink.html" class="guide-nav-link"><span class="num">03</span> Eat and drink</a></li>
+                <li><a href="museums.html" class="guide-nav-link"><span class="num">04</span> Museums</a></li>
+                <li><a href="day-trips.html" class="guide-nav-link active"><span class="num">05</span> Day trips</a></li>
+                <li><a href="local-secrets.html" class="guide-nav-link"><span class="num">06</span> Secrets</a></li>
+                <li><a href="shopping-and-groceries.html" class="guide-nav-link"><span class="num">07</span> Shopping</a></li>
+            </ul>
     </div>
   </nav>
 
   <main class="guide-content">
     <!-- Interactive Regional Map -->
-    <section class="guide-item" style="border-bottom: none; margin-bottom: 2rem; padding-bottom: 0; border: none;">
-      <div id="map"
-        style="width: 100%; height: 450px; border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 1rem; background: #f0f0f0;">
+    <section class="guide-item guide-map-section">
+      <div id="map">
       </div>
-      <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">Tap a marker for a quick summary and links.
+      <p class="map-caption">Tap a marker for a quick summary and links.
         Pinch or scroll to zoom.</p>
     </section>
 
@@ -92,7 +94,7 @@
     <!-- Ammersee & Andechs -->
     <section class="guide-item" id="ammersee">
       <h3>Lake Ammersee & Kloster Andechs</h3>
-      <p style="margin-bottom: 1rem; font-style: italic;">My favorite lake-and-hiking day. Start at the lake in
+      <p>My favorite lake-and-hiking day. Start at the lake in
         Herrsching, walk up to the "Holy Mountain" for beer, and come back down for sunset by the water.</p>
 
       <div class="guide-pro-tip">
@@ -128,14 +130,14 @@
     <!-- Tegernsee -->
     <section class="guide-item" id="tegernsee">
       <h3>Tegernsee & the Wallberg</h3>
-      <p style="margin-bottom: 1rem; font-style: italic;">Tegernsee is the fancy lake. It's deeper and
+      <p>Tegernsee is the fancy lake. It's deeper and
         surrounded by more mountains than Ammersee, so it feels properly Alpine, and it's only an hour away.</p>
 
       <div class="guide-pro-tip">
         <strong>How to Get There</strong>
         <p>Take the <strong>BRB (Bayerische Regiobahn)</strong> straight from Munich Hbf. It takes about 1
           hour.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Heads up:</strong> The train splits halfway,
+        <p><strong>Heads up:</strong> The train splits halfway,
           so make sure you're in a carriage marked <strong>Tegernsee</strong>.</p>
       </div>
 
@@ -161,7 +163,7 @@
     <!-- Mittenwald -->
     <section class="guide-item" id="mittenwald">
       <h3>Mittenwald, the Violin Village</h3>
-      <p style="margin-bottom: 1rem; font-style: italic;">Mittenwald sits right under the Karwendel mountains.
+      <p>Mittenwald sits right under the Karwendel mountains.
         It's known for its painted houses and for making violins for centuries.</p>
     
       <div class="guide-pro-tip">
@@ -193,8 +195,8 @@
         <!-- Neuschwanstein -->
         <section class="guide-item" id="neuschwanstein">
           <h3>Neuschwanstein Castle</h3>
-          <p style="margin-bottom: 1.5rem; font-style: italic;">The classic one. Pretty much everyone goes, and yes, it really is that beautiful.</p>
-          <p style="margin-bottom: 1rem; font-style: italic;">This is the castle that inspired Disney's. It's probably the most
+          <p>The classic one. Pretty much everyone goes, and yes, it really is that beautiful.</p>
+          <p>This is the castle that inspired Disney's. It's probably the most
             famous building in Germany, sitting on a cliff in the Alps.</p>
         
           <div class="guide-pro-tip">
@@ -225,7 +227,7 @@
       <!-- Salzburg -->
       <section class="guide-item" id="salzburg">
         <h3>Salzburg (Yes, in Austria)</h3>
-        <p style="margin-bottom: 1rem; font-style: italic;">You can go to Austria for the day. Salzburg is an old Baroque city, known for Mozart, The Sound of Music and a huge fortress on the hill.</p>
+        <p>You can go to Austria for the day. Salzburg is an old Baroque city, known for Mozart, The Sound of Music and a huge fortress on the hill.</p>
       
         <div class="guide-pro-tip">
           <strong>How to Get There</strong>
@@ -256,7 +258,7 @@
     <!-- Quick Reference Table -->
     <section class="guide-item">
       <h3>Quick Reference Guide (2026)</h3>
-      <p style="margin-bottom: 1rem;">The D-Ticket gets you to all of these. If you don't have one yet, the
+      <p>The D-Ticket gets you to all of these. If you don't have one yet, the
         <a href="getting-around.html" class="text-link">Getting Around page</a> explains how I'd buy it.</p>
       <div class="table-container">
         <table class="comparison-table">
@@ -306,8 +308,14 @@
   </main>
 
   <footer>
-        <p>&copy; 2026 Laura Navarro Lora | My personal favorite tips for life in Munich.</p>
-  </footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
+    </footer>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -371,7 +379,7 @@
       locations.forEach(loc => {
         const customIcon = L.divIcon({
           html: `<div class="custom-emoji-marker">
-                             <div class="marker-circle">${loc.emoji}</div>
+                             <div class="marker-circle"></div>
                              <div class="marker-label">${loc.name}</div>
                            </div>`,
           className: '',
@@ -382,15 +390,15 @@
         const marker = L.marker(loc.coords, { icon: customIcon }).addTo(map); (window.guideMarkers = window.guideMarkers || {})[loc.id] = marker;
 
         marker.bindPopup(`
-                    <div style="font-family: inherit;">
-                        <h4 style="margin: 0 0 0.5rem; color: #064e3b;">${loc.emoji} ${loc.name}</h4>
-                        <p style="margin: 0 0 1rem; font-size: 0.9rem;">${loc.description}</p>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <a href="#${loc.id}" class="map-btn" style="background: #064e3b; color: white; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem;">Details</a>
-                            <a href="${loc.gmaps}" target="_blank" class="map-btn map-btn-secondary" style="border: 1px solid #064e3b; color: #064e3b; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem;">🗺️ Google Maps</a>
+                    <div class="map-popup">
+                        <span class="map-popup-title">${loc.name}</span>
+                        <p class="map-popup-desc">${loc.description}</p>
+                        <div class="map-popup-buttons">
+                            <a href="#${loc.id}" class="map-btn map-btn-primary">Details</a>
+                            <a href="${loc.gmaps}" target="_blank" class="map-btn map-btn-secondary">Google Maps</a>
                         </div>
                     </div>
-                `);
+                `, { closeButton: false, offset: [0, -16] });
       });
 
       // Manual scroll handler for map popup links

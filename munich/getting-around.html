@@ -15,26 +15,29 @@
     <meta property="og:image" content="https://laulora.com/img/laura-small.png">
 
     <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
     <link rel="stylesheet" href="../style.css">
     <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <nav>
+    <nav class="site-nav">
         <div class="nav-container">
-            <div class="logo"><a href="../index.html" style="color: inherit; text-decoration: none;">Laura Navarro
+            <div class="logo"><a href="../index.html">Laura Navarro
                     Lora</a></div>
             <ul class="nav-links">
                 <li><a href="../index.html">About</a></li>
                 <li><a href="../resume.html">Resume</a></li>
                 <li><a href="index.html" class="active">Munich Guide</a></li>
             </ul>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            </button>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
         </div>
@@ -47,8 +50,8 @@
     </div>
     <header class="guide-header">
         <div class="container">
-            <a href="index.html" class="back-link">← Back to Munich Hub</a>
-            <h1>Getting Around Munich</h1>
+            <a href="index.html" class="back-link">← Munich guide</a>
+            <h1>Getting around Munich</h1>
             <p>How I get around the city without spending too much (prices are for 2026). (The landmarks I mention are on the
                 <a href="essentials.html" class="text-link">Essentials page</a>).</p>
         </div>
@@ -57,13 +60,13 @@
     <nav class="guide-nav">
         <div class="container">
             <ul class="guide-nav-list">
-                <li><a href="getting-around.html" class="guide-nav-link active">🚇 Transport</a></li>
-                <li><a href="essentials.html" class="guide-nav-link">📍 Essentials</a></li>
-                <li><a href="eat-and-drink.html" class="guide-nav-link">🍺 Eat & Drink</a></li>
-                <li><a href="museums.html" class="guide-nav-link">🏛️ Museums</a></li>
-                <li><a href="day-trips.html" class="guide-nav-link">⛰️ Day Trips</a></li>
-                <li><a href="local-secrets.html" class="guide-nav-link">🤫 Secrets</a></li>
-                <li><a href="shopping-and-groceries.html" class="guide-nav-link">🛒 Shopping</a></li>
+                <li><a href="getting-around.html" class="guide-nav-link active"><span class="num">01</span> Transport</a></li>
+                <li><a href="essentials.html" class="guide-nav-link"><span class="num">02</span> Essentials</a></li>
+                <li><a href="eat-and-drink.html" class="guide-nav-link"><span class="num">03</span> Eat and drink</a></li>
+                <li><a href="museums.html" class="guide-nav-link"><span class="num">04</span> Museums</a></li>
+                <li><a href="day-trips.html" class="guide-nav-link"><span class="num">05</span> Day trips</a></li>
+                <li><a href="local-secrets.html" class="guide-nav-link"><span class="num">06</span> Secrets</a></li>
+                <li><a href="shopping-and-groceries.html" class="guide-nav-link"><span class="num">07</span> Shopping</a></li>
             </ul>
         </div>
     </nav>
@@ -149,13 +152,13 @@
                 </table>
             </div>
 
-            <div >
-                <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Should You Buy the Deutschlandticket?
+            <div>
+                <h4>Should You Buy the Deutschlandticket?
                 </h4>
                 <div class="comparison-grid">
                     <div class="comparison-card buy">
-                        <strong>✅ Buy it if:</strong>
-                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <strong>Buy it if</strong>
+                        <ul>
                             <li>You are staying <strong>7+ days</strong>.</li>
                             <li>You are staying <strong>4+ days</strong> AND doing a day trip (Salzburg, Alps).</li>
                             <li>You have a <strong>Round-trip Airport Transfer</strong> (two airport tickets already eat up a big part of the €63) + 3 days in the
@@ -164,8 +167,8 @@
                         </ul>
                     </div>
                     <div class="comparison-card dont-buy">
-                        <strong>❌ DON'T buy it if:</strong>
-                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <strong>Don't buy it if</strong>
+                        <ul>
                             <li>Your stay <strong>spans two calendar months</strong> (e.g., June 30 to July 2). You'd
                                 end up paying for both.</li>
                             <li>You are only staying in Munich for <strong>1-3 days</strong>.</li>
@@ -179,11 +182,11 @@
         <!-- Deutschlandticket (Autobus Oberbayern Setup) -->
         <section class="guide-item">
             <h3>How I'd Buy the Deutschlandticket (Autobus Oberbayern)</h3>
-            <p style="margin-bottom: 1rem; font-style: italic;">The Deutschlandticket is a flat-rate monthly pass for
+            <p>The Deutschlandticket is a flat-rate monthly pass for
                 all local and regional transport in <strong>all of Germany</strong>. If you're here for more than a
                 few days, it can save you a lot of money.</p>
 
-            <p style="margin-bottom: 1.5rem;">The catch: it's technically a <strong>subscription</strong>, and the
+            <p>The catch: it's technically a <strong>subscription</strong>, and the
                 standard rule is that you must cancel <strong>before the 10th of the month</strong> or you get charged
                 for the next one too. The only shop I've found that really solves this for visitors is
                 <strong>Autobus Oberbayern</strong>: you can buy the ticket for the <strong>current month</strong> as a
@@ -225,12 +228,12 @@
             </div>
 
             <!-- Video Guide -->
-            <div style="margin-top: 3rem;">
-                <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary-color);">How the
+            <div class="guide-video">
+                <h4>How the
                     Deutschlandticket works for visitors</h4>
-                <div style="border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow); background: #000;">
-                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                <div class="video-frame">
+                    <div class="video-ratio">
+                        <iframe
                             src="https://www.youtube.com/embed/iiN_TIT0ztE" title="YouTube video player"
                             referrerpolicy="strict-origin-when-cross-origin"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -244,7 +247,7 @@
         <!-- Regional Travel (Beyond Munich) -->
         <section class="guide-item">
             <h3>Regional Travel & Warnings</h3>
-            <p style="margin-bottom: 1rem; color: var(--primary-color); font-weight: 500;">Heads up: regional tickets
+            <p class="guide-rule">Heads up: regional tickets
                 (D-Ticket/Bayern Ticket) are NOT valid on high-speed trains (ICE/IC/EC).</p>
 
             <ul class="guide-list">
@@ -271,7 +274,13 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Laura Navarro Lora | My personal favorite tips for life in Munich.</p>
+        <div class="footer-inner">
+            <p>&copy; 2026 Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="../scrips.js"></script>

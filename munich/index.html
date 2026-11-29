@@ -14,145 +14,104 @@
     <meta property="og:description" content="My Munich guide, written by someone who lives here. Where to eat, how to get around, and the spots I actually go to.">
     <meta property="og:image" content="https://laulora.com/img/laura-small.png">
     <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
     <link rel="stylesheet" href="../style.css">
     <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
-    <style>
-        .section {
-            padding: 3rem 2rem;
-        }
-    
-        .section-title {
-            margin-bottom: 2rem;
-        }
-    
-        .tips-grid {
-            gap: 1.5rem;
-        }
-    
-        .tip-card {
-            padding: 1.5rem;
-        }
-    
-        .card-cta {
-            padding-top: 1rem;
-        }
-    
-        @media (max-width: 768px) {
-            .section {
-                padding: 2rem 1rem;
-            }
-        }
-    </style>
 </head>
 
 <body>
-    <nav>
+    <nav class="site-nav">
         <div class="nav-container">
-            <div class="logo"><a href="../index.html" style="color: inherit; text-decoration: none;">Laura Navarro
-                    Lora</a></div>
+            <div class="logo"><a href="../index.html">Laura Navarro Lora</a></div>
             <ul class="nav-links">
                 <li><a href="../index.html">About</a></li>
                 <li><a href="../resume.html">Resume</a></li>
                 <li><a href="index.html" class="active">Munich Guide</a></li>
             </ul>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
-    <header class="section" style="padding-top: 8rem; padding-bottom: 0;">
-        <div class="section-title">
-            <h1>Hola! Servus! Welcome to Munich.</h1>
-            <p>I’m from Mexico and I've lived in Munich for a while now. These are the places I actually recommend to friends,
-                from
-                where to get a good Schnitzel to where to watch the sunset.</p>
-        </div>
-    </header>
 
-    <main class="section">
-        <div class="tips-grid">
-            <!-- 1. Getting Around -->
-            <a href="getting-around.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>🚇 Getting Around</h3>
-                    <p>How the U-Bahn works, which apps to download, and how to get around without spending much.</p>
-                    <span class="card-cta">Learn More →</span>
-                </div>
-            </a>
+    <main class="wrap">
+        <header class="page-head">
+            <h1>Munich, the way I'd explain it at the <span class="pen-circle">front desk</span></h1>
+            <p>I’m from Mexico and I've lived in Munich for a while now. These are the places I actually recommend to
+                friends, from where to get a good Schnitzel to where to watch the sunset.</p>
+        </header>
 
-            <!-- 2. Munich Essentials -->
-            <a href="essentials.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>🏙️ Munich Essentials</h3>
-                    <p>The famous sights, the best views, and what I'd see first if it's your first time here.</p>
-                    <span class="card-cta">View Icons →</span>
-                </div>
-            </a>
-
-            <!-- 3. Eat & Drink -->
-            <a href="eat-and-drink.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>🍺 Eat & Drink</h3>
-                    <p>Beer gardens, pretzels, and where I go for proper Bavarian food.</p>
-                    <span class="card-cta">Find Food →</span>
-                </div>
-            </a>
-
-            <!-- 4. Museums -->
-            <a href="museums.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>🏛️ Museums</h3>
-                    <p>Art for €1 on Sundays, some odd little museums, and historic sites you can visit for free.</p>
-                    <span class="card-cta">View Guide →</span>
-                </div>
-            </a>
-
-            <!-- 5. Day Trips -->
-            <a href="day-trips.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>⛰️ Day Trips</h3>
-                    <p>Mountains, lakes, and castles you can reach with the D-Ticket.</p>
-                    <span class="card-cta">View Guide →</span>
-                </div>
-            </a>
-
-            <!-- 6. Local Secrets -->
-            <a href="local-secrets.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>✨ Local Secrets</h3>
-                    <p>Quiet corners and odd little places away from the crowds.</p>
-                    <span class="card-cta">Take a Look →</span>
-                </div>
-            </a>
-
-            <!-- 7. Shopping -->
-            <a href="shopping-and-groceries.html" class="tip-card-link" style="text-decoration: none; color: inherit;">
-                <div class="tip-card interactive-card">
-                    <h3>🛒 Shopping</h3>
-                    <p>Supermarkets for cheap food, drugstores, and the main shopping streets.</p>
-                    <span class="card-cta">View Guide →</span>
-                </div>
-            </a>
-        </div>
+        <ol class="guide-index">
+            <li><a href="getting-around.html">
+                    <span class="num">01</span>
+                    <span class="title">Getting around</span>
+                    <span class="desc">How the U-Bahn works, which apps to download, and how to get around without spending much.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="essentials.html">
+                    <span class="num">02</span>
+                    <span class="title">Munich essentials</span>
+                    <span class="desc">The famous sights, the best views, and what I'd see first if it's your first time here.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="eat-and-drink.html">
+                    <span class="num">03</span>
+                    <span class="title">Eat and drink</span>
+                    <span class="desc">Beer gardens, pretzels, and where I go for proper Bavarian food.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="museums.html">
+                    <span class="num">04</span>
+                    <span class="title">Museums</span>
+                    <span class="desc">Art for €1 on Sundays, some odd little museums, and historic sites you can visit for free.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="day-trips.html">
+                    <span class="num">05</span>
+                    <span class="title">Day trips</span>
+                    <span class="desc">Mountains, lakes, and castles you can reach with the D-Ticket.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="local-secrets.html">
+                    <span class="num">06</span>
+                    <span class="title">Local secrets</span>
+                    <span class="desc">Quiet corners and odd little places away from the crowds.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+            <li><a href="shopping-and-groceries.html">
+                    <span class="num">07</span>
+                    <span class="title">Shopping</span>
+                    <span class="desc">Supermarkets for cheap food, drugstores, and the main shopping streets.</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a></li>
+        </ol>
 
         <section class="hostel-section">
-            <h3>Staying at Wombat's Hauptbahnhof?</h3>
-            <p>I worked at the reception there for years, and a lot of this guide comes from the questions guests asked me at
-                the front desk. It's still the place I'd recommend if you want to stay right by the station.</p>
-            <div class="card-cta">
-                <a href="https://www.wombats-hostels.com/munich" class="btn btn-primary" target="_blank">Hostel Details & Events</a>
+            <div>
+                <h2>Staying at Wombat's Hauptbahnhof?</h2>
+                <p>I worked at the reception there for years, and a lot of this guide comes from the questions guests
+                    asked me at the front desk. It's still the place I'd recommend if you want to stay right by the
+                    station.</p>
             </div>
+            <a href="https://www.wombats-hostels.com/munich" class="btn btn-outline" target="_blank">Hostel details and events</a>
         </section>
     </main>
 
-    <footer
-        style="text-align: center; padding: 2rem; margin-top: 2rem;">
-        <p>&copy; 2026 Laura Navarro Lora | My personal favorite tips for life in Munich.</p>
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
     </footer>
 
     <script src="../scrips.js"></script>

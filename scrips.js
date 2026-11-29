@@ -86,7 +86,7 @@ document.addEventListener("mousemove", (e) => {
         pointerEvents: "none",
         fontSize: `${Math.random() * 20 + 10}px`,
         zIndex: "9999",
-        transition: "all 1s ease-out"
+        transition: "opacity 1s ease-out, transform 1s ease-out"
     });
 
     document.body.appendChild(sparkle);
@@ -108,6 +108,8 @@ function toggleMenu() {
         const el = document.querySelector(selector);
         if (el) el.classList.toggle("open");
     });
+    const burger = document.querySelector(".hamburger");
+    if (burger) burger.setAttribute("aria-expanded", burger.classList.contains("open"));
 }
 
 // Close mobile menu on link click
@@ -135,24 +137,6 @@ document.addEventListener("click", (e) => {
         }
     }
 });
-
-/* --- UI Enhancements --- */
-
-// Intersection Observer for fade-in animations
-const animObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            animObserver.unobserve(entry.target); // Animate only once
-        }
-    });
-}, { threshold: 0.1 });
-
-document.querySelectorAll(".tip-card, .experience-item, .hostel-section").forEach(el => {
-    el.classList.add("reveal-on-scroll");
-    animObserver.observe(el);
-});
-
 
 /* --- Guide maps: "Show on map" buttons and less cluttered labels --- */
 // Pages with a Leaflet map expose window.guideMap and window.guideMarkers ({ id: marker }).

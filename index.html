@@ -14,68 +14,78 @@
     <meta property="og:title" content="Laura Navarro Lora">
     <meta property="og:description" content="Laura Navarro Lora: resume and a local's guide to Munich.">
     <meta property="og:image" content="https://laulora.com/img/laura-small.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <nav>
+    <nav class="site-nav">
         <div class="nav-container">
-            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">Laura Navarro Lora</a></div>
+            <div class="logo"><a href="index.html">Laura Navarro Lora</a></div>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">About</a></li>
                 <li><a href="resume.html">Resume</a></li>
                 <li><a href="munich/index.html">Munich Guide</a></li>
-                </ul>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
-        </nav>
-        
-        <main>
-        <!-- Hero Section -->
+    </nav>
+
+    <main>
         <section class="hero">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h1>Hi, I'm Laura Navarro Lora</h1>
-                    <p>I live in <strong>Munich</strong>. I spent over ten years in
-                        sales operations at HP and Conekta, then spent a few years at the front desk at Wombat's. Now I'm part of
-                        the front desk team at Google's Munich office. I also write a guide with my favorite spots in the city.
-                        <!-- Easter Egg Trigger -->
-                        <i class="fa-solid fa-star kawaii-trigger" id="easter-egg" title="Unlock a surprise! ✨" aria-hidden="true"></i>
-
-                    </p>
+                    <h1>I work a front desk in <span class="pen-circle">Munich</span> and keep a guide to the city</h1>
+                    <p>I spent over ten years in sales operations at HP and Conekta, then a few years at the
+                        front desk at Wombat's. Now I'm part of the front desk team at Google's Munich office.</p>
                     <div class="cta-buttons">
-                        <a href="resume.html" class="btn btn-primary">View My Resume</a>
-                        <a href="munich/index.html" class="btn btn-outline">Munich Guide</a>
-                    </div>
-                    <!-- Social Links -->
-                    <div class="hero-socials" style="margin-top: 1.5rem; display: flex; gap: 1.5rem; font-size: 1.8rem;">
-                        <a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/" style="color: var(--primary-color);" aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin"></i>
-                        </a>
-                        <a href="https://www.instagram.com/laura.n.lora/" style="color: var(--primary-color);" aria-label="Instagram">
-                            <i class="fa-brands fa-square-instagram"></i>
-                        </a>
+                        <a href="resume.html" class="btn btn-primary">Resume</a>
+                        <a href="munich/index.html" class="btn btn-outline">Munich guide</a>
                     </div>
                 </div>
-                <div class="hero-img-container">
-                    <img src="./img/laura-small.png" alt="Laura Navarro" class="hero-img">
-                </div>
+                <figure class="hero-photo">
+                    <img src="./img/laura.jpg" alt="Laura Navarro Lora in front of rows of white lucky cat figurines" width="960" height="960">
+                    <!-- Easter egg trigger -->
+                    <button type="button" class="kawaii-trigger" id="easter-egg" aria-label="Toggle kawaii theme">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    </button>
+                </figure>
             </div>
+
+            <nav class="guide-strip" aria-label="Munich guide">
+                <span class="guide-strip-label">From the guide</span>
+                <ol>
+                    <li><a href="munich/getting-around.html"><span class="num">01</span> Getting around</a></li>
+                    <li><a href="munich/essentials.html"><span class="num">02</span> Essentials</a></li>
+                    <li><a href="munich/eat-and-drink.html"><span class="num">03</span> Eat and drink</a></li>
+                    <li><a href="munich/museums.html"><span class="num">04</span> Museums</a></li>
+                    <li><a href="munich/day-trips.html"><span class="num">05</span> Day trips</a></li>
+                    <li><a href="munich/local-secrets.html"><span class="num">06</span> Local secrets</a></li>
+                    <li><a href="munich/shopping-and-groceries.html"><span class="num">07</span> Shopping</a></li>
+                </ol>
+            </nav>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Laura Navarro Lora | Munich local</p>
+        <div class="footer-inner">
+            <p>&copy; 2026 Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
     </footer>
-
 
     <script src="scrips.js"></script>
 </body>

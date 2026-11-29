@@ -14,31 +14,34 @@
   <meta property="og:description" content="Resume of Laura Navarro Lora: front desk, guest experience and sales operations.">
   <meta property="og:image" content="https://laulora.com/img/laura-small.png">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="https://kit.fontawesome.com/d4c858243e.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-  <nav>
+  <nav class="site-nav">
     <div class="nav-container">
-      <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">Laura Navarro Lora</a></div>
+      <div class="logo"><a href="index.html">Laura Navarro Lora</a></div>
       <ul class="nav-links">
         <li><a href="index.html">About</a></li>
         <li><a href="resume.html" class="active">Resume</a></li>
         <li><a href="munich/index.html">Munich Guide</a></li>
       </ul>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            </button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
         <i class="fa-solid fa-moon"></i>
       </button>
     </div>
   </nav>
 
-  <main class="section" style="padding-top: 8rem;">
+  <main class="wrap">
     <!-- Print Only Header -->
     <div class="print-header">
       <h1>Laura Navarro Lora</h1>
@@ -50,29 +53,28 @@
       </div>
     </div>
 
-    <header class="section-title">
-      <h1>Resume</h1>
-      <p class="no-print">Front Desk &amp; Operations | Munich, Germany</p>
-      <div class="resume-actions" style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
-        <a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/" target="_blank" class="btn btn-outline"
-          style="font-size: 0.9rem; padding: 0.5rem 1rem;"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <button onclick="window.print()" class="btn btn-outline"
-          style="font-size: 0.9rem; padding: 0.5rem 1rem; cursor: pointer;"><i class="fa-solid fa-file-pdf"></i> Save as
-          PDF</button>
+    <header class="page-head resume-head">
+      <div>
+        <h1>Resume</h1>
+        <p>Front desk and operations · Munich, Germany</p>
+      </div>
+      <div class="resume-actions">
+        <a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/" target="_blank" class="btn btn-outline btn-sm">LinkedIn</a>
+        <button onclick="window.print()" class="btn btn-outline btn-sm">Save as PDF</button>
       </div>
     </header>
 
     <p class="resume-summary">
       Over ten years in sales operations, planning and procurement at HP and Conekta, then the last few years at the front desk
       of one of Munich's busiest hostels. I'm good with numbers and good with people, and I like jobs where I get to
-      use both. Today I'm part of the front desk team at Google's Munich office.
+      <span class="pen-underline">use both</span>. Today I'm part of the front desk team at Google's Munich office.
     </p>
 
     <div class="resume-grid">
       <aside class="resume-sidebar">
-        <section style="margin-bottom: 2rem;">
+        <section>
           <h3>Skills</h3>
-          <ul style="margin-top: 1rem;">
+          <ul>
             <li>Guest services &amp; front desk</li>
             <li>Visitor management</li>
             <li>Reservations &amp; check-in</li>
@@ -82,19 +84,19 @@
           </ul>
         </section>
 
-        <section style="margin-bottom: 2rem;">
+        <section>
           <h3>Tools</h3>
-          <ul style="margin-top: 1rem;">
-            <li><i class="fa-solid fa-database" style="width: 20px; color: var(--secondary-color);"></i> SQL</li>
-            <li><i class="fa-solid fa-file-excel" style="width: 20px; color: var(--secondary-color);"></i> Excel (advanced)</li>
-            <li><i class="fa-solid fa-chart-line" style="width: 20px; color: var(--secondary-color);"></i> CRM systems</li>
-            <li><i class="fa-solid fa-chart-pie" style="width: 20px; color: var(--secondary-color);"></i> BI dashboards</li>
+          <ul>
+            <li>SQL</li>
+            <li>Excel (advanced)</li>
+            <li>CRM systems</li>
+            <li>BI dashboards</li>
           </ul>
         </section>
 
-        <section style="margin-bottom: 2rem;">
+        <section>
           <h3>Languages</h3>
-          <ul style="margin-top: 1rem;">
+          <ul>
             <li><strong>Spanish</strong> (native)</li>
             <li><strong>English</strong> (fluent)</li>
             <li><strong>German</strong> (basic)</li>
@@ -104,7 +106,7 @@
 
         <section>
           <h3>Education</h3>
-          <div style="margin-top: 1rem;">
+          <div>
             <p><strong>B.S. International Commerce</strong></p>
             <p>Universidad de Guadalajara</p>
           </div>
@@ -114,8 +116,8 @@
       <div class="resume-main">
         <div class="experience-item">
           <h4>Receptionist (xWF at Google)</h4>
-          <p class="company" data-date="2026 - PRESENT">CBRE Global Workspace Solutions · Google, Munich (Germany)</p>
-          <p class="date">2026 - PRESENT</p>
+          <p class="company" data-date="2026 – present">CBRE Global Workspace Solutions · Google, Munich (Germany)</p>
+          <p class="date">2026 – present</p>
           <ul>
             <li>Front desk for Google's Munich office: welcoming visitors and looking after Googlers.</li>
             <li>Visitor and employee badges, working with the on-site security team.</li>
@@ -125,8 +127,8 @@
 
         <div class="experience-item">
           <h4>Receptionist</h4>
-          <p class="company" data-date="2023 - 2026">Wombat's City Hostel, Munich (Germany)</p>
-          <p class="date">2023 - 2026</p>
+          <p class="company" data-date="2023 – 2026">Wombat's City Hostel, Munich (Germany)</p>
+          <p class="date">2023 – 2026</p>
           <ul>
             <li>Checked in guests from all over the world at a big, always-full hostel next to Munich Hauptbahnhof.</li>
             <li>Handled reservations, payments, complaints and last-minute changes, including the Oktoberfest rush.</li>
@@ -138,8 +140,8 @@
 
         <div class="experience-item">
           <h4>Sales Operations Analyst</h4>
-          <p class="company" data-date="2021 - 2023">Conekta, Guadalajara (Mexico)</p>
-          <p class="date">2021 - 2023</p>
+          <p class="company" data-date="2021 – 2023">Conekta, Guadalajara (Mexico)</p>
+          <p class="date">2021 – 2023</p>
           <ul>
             <li>Analyzed sales data and gave leadership recommendations for regional expansion; regional sales
               efficiency went up 15%.</li>
@@ -152,8 +154,8 @@
 
         <div class="experience-item">
           <h4>Business Planner</h4>
-          <p class="company" data-date="2016 - 2021">HP Inc., Guadalajara (Mexico)</p>
-          <p class="date">2016 - 2021</p>
+          <p class="company" data-date="2016 – 2021">HP Inc., Guadalajara (Mexico)</p>
+          <p class="date">2016 – 2021</p>
           <ul>
             <li>Owned performance reporting and kept actuals within 5% of forecast.</li>
             <li>Automated the sales team's daily report, saving about 10 hours of manual work a week.</li>
@@ -164,8 +166,8 @@
 
         <div class="experience-item">
           <h4>Tactical Buyer</h4>
-          <p class="company" data-date="2013 - 2015">HP Inc., Guadalajara (Mexico)</p>
-          <p class="date">2013 - 2015</p>
+          <p class="company" data-date="2013 – 2015">HP Inc., Guadalajara (Mexico)</p>
+          <p class="date">2013 – 2015</p>
           <ul>
             <li>Stepped in as acting team lead for the procurement specialists while the manager was out.</li>
             <li>Ran procurement projects with other departments to improve supply chain results.</li>
@@ -175,8 +177,8 @@
 
         <div class="experience-item">
           <h4>Reverse Logistics Coordinator</h4>
-          <p class="company" data-date="2011 - 2013">HP Inc., Guadalajara (Mexico)</p>
-          <p class="date">2011 - 2013</p>
+          <p class="company" data-date="2011 – 2013">HP Inc., Guadalajara (Mexico)</p>
+          <p class="date">2011 – 2013</p>
           <ul>
             <li>Coordinated logistics and customer service for HP repair centers in North, Central and South America,
               with 98% customer satisfaction.</li>
@@ -187,8 +189,15 @@
     </div>
   </main>
 
-  <footer class="resume-footer" style="text-align: center; padding: 2rem; margin-top: 4rem;">
-    <p>&copy; 2026 Laura Navarro Lora | <a href="mailto:navarlau@gmail.com">navarlau@gmail.com</a></p>
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Laura Navarro Lora</p>
+      <ul class="footer-links">
+        <li><a href="mailto:navarlau@gmail.com">navarlau@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+      </ul>
+    </div>
   </footer>
 
   <script src="scrips.js"></script>

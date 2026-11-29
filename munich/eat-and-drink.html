@@ -15,6 +15,9 @@
     <meta property="og:image" content="https://laulora.com/img/laura-small.png">
 
     <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Quicksand:wght@500;700&display=swap">
     <link rel="stylesheet" href="../style.css">
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -23,21 +26,21 @@
 </head>
 
 <body>
-    <nav>
+    <nav class="site-nav">
         <div class="nav-container">
-            <div class="logo"><a href="../index.html" style="color: inherit; text-decoration: none;">Laura Navarro
+            <div class="logo"><a href="../index.html">Laura Navarro
                     Lora</a></div>
             <ul class="nav-links">
                 <li><a href="../index.html">About</a></li>
                 <li><a href="../resume.html">Resume</a></li>
                 <li><a href="index.html" class="active">Munich Guide</a></li>
             </ul>
-            <div class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            </button>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Change theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
         </div>
@@ -51,8 +54,8 @@
     </div>
     <header class="guide-header">
         <div class="container">
-            <a href="index.html" class="back-link">← Back to Munich Hub</a>
-            <h1>Eat & Drink Like a Local</h1>
+            <a href="index.html" class="back-link">← Munich guide</a>
+            <h1>Eat and drink like a local</h1>
             <p>The places I actually go to in Munich, for Schnitzel, beer, and food from other
                 parts of the world.
             </p>
@@ -62,24 +65,23 @@
     <nav class="guide-nav">
         <div class="container">
             <ul class="guide-nav-list">
-                <li><a href="getting-around.html" class="guide-nav-link">🚇 Transport</a></li>
-                <li><a href="essentials.html" class="guide-nav-link">📍 Essentials</a></li>
-                <li><a href="eat-and-drink.html" class="guide-nav-link active">🍺 Eat & Drink</a></li>
-                <li><a href="museums.html" class="guide-nav-link">🏛️ Museums</a></li>
-                <li><a href="day-trips.html" class="guide-nav-link">⛰️ Day Trips</a></li>
-                <li><a href="local-secrets.html" class="guide-nav-link">🤫 Secrets</a></li>
-                <li><a href="shopping-and-groceries.html" class="guide-nav-link">🛒 Shopping</a></li>
+                <li><a href="getting-around.html" class="guide-nav-link"><span class="num">01</span> Transport</a></li>
+                <li><a href="essentials.html" class="guide-nav-link"><span class="num">02</span> Essentials</a></li>
+                <li><a href="eat-and-drink.html" class="guide-nav-link active"><span class="num">03</span> Eat and drink</a></li>
+                <li><a href="museums.html" class="guide-nav-link"><span class="num">04</span> Museums</a></li>
+                <li><a href="day-trips.html" class="guide-nav-link"><span class="num">05</span> Day trips</a></li>
+                <li><a href="local-secrets.html" class="guide-nav-link"><span class="num">06</span> Secrets</a></li>
+                <li><a href="shopping-and-groceries.html" class="guide-nav-link"><span class="num">07</span> Shopping</a></li>
             </ul>
         </div>
     </nav>
 
     <main class="guide-content">
         <!-- Map Section -->
-        <section class="guide-item" style="border-bottom: none; margin-bottom: 2rem; padding-bottom: 0; border: none;">
-            <div id="map"
-                style="width: 100%; height: 450px; border-radius: 1.5rem; overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 1rem; background: #f0f0f0;">
+        <section class="guide-item guide-map-section">
+            <div id="map">
             </div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">Tap a marker to zoom in and get the
+            <p class="map-caption">Tap a marker to zoom in and get the
                 links. Pinch or scroll to zoom.</p>
         </section>
 
@@ -87,7 +89,7 @@
         <!-- The Schnitzel Guide -->
         <section class="guide-item" id="schnitzel">
             <h3>The Schnitzel Guide</h3>
-            <p style="margin-bottom: 1rem; font-style: italic;">While the <em>Wiener Schnitzel</em> (veal) is
+            <p>While the <em>Wiener Schnitzel</em> (veal) is
                 technically Austrian, I think Munich does it better. What makes the <strong>Münchner Schnitzel</strong>
                 different is that the meat is often brushed with a mix of sweet mustard and horseradish before being
                 breaded.</p>
@@ -102,7 +104,7 @@
                 <li class="guide-list-item" id="krablergarten">
                     <h4><a href="https://www.google.com/maps/search/?api=1&query=Andy%27s+Krablergarten"
                             target="_blank">Andy's Krablergarten</a> <span class="cash-only-badge"><i
-                                class="fa-solid fa-money-bill-1"></i> Cash Only</span></h4>
+                                class="fa-solid fa-money-bill-1"></i> Cash only</span></h4>
                     <p>The most food for your money. The portions are huge.</p>
                     <div class="guide-pro-tip">
                         <strong>Ask for it in the breading</strong>
@@ -122,7 +124,7 @@
         <!-- Bavarian Breakfast -->
         <section class="guide-item" id="breakfast">
             <h3>Bavarian Breakfast (Weißwurstfrühstück)</h3>
-            <p style="margin-bottom: 1rem; font-style: italic;">This is a very Bavarian thing to do. Get some Weißwurst (white veal
+            <p>This is a very Bavarian thing to do. Get some Weißwurst (white veal
                 sausage) with a soft pretzel, sweet mustard, and a cold Weissbier. There's one rule: you eat it
                 before noon.</p>
 
@@ -143,7 +145,7 @@
         <!-- Beer Garden Tradition -->
         <section class="guide-item" id="beergarden">
             <h3>The Beer Garden Tradition</h3>
-            <p style="margin-bottom: 1rem; color: var(--primary-color); font-weight: 500;">The Golden Rule: By law, you
+            <p class="guide-rule">The Golden Rule: By law, you
                 are allowed to bring your own food, but you must buy your drinks from the brewery. (There's a bit more
                 about this on
                 the <a href="essentials.html#chinese_turm" class="text-link">Essentials page</a>).</p>
@@ -187,7 +189,7 @@
         <!-- Asian Flavors & Spice -->
         <section class="guide-item" id="asian">
             <h3>When you need a break from Schnitzel</h3>
-            <p style="margin-bottom: 1rem; font-style: italic;">Munich has good traditional food, but sometimes you
+            <p>Munich has good traditional food, but sometimes you
                 need a break from the bread and potatoes. I love spice, and these are the places I go when I want Asian
                 food.</p>
 
@@ -207,8 +209,7 @@
                 <li class="guide-list-item" id="maxbeef">
                     <h4><a href="https://www.google.com/maps/search/?api=1&query=Max+Beef+Noodles+Munich"
                             target="_blank">Max
-                            Beef Noodles</a> <span class="cash-only-badge"><i class="fa-solid fa-money-bill-1"></i> Cash
-                            Only</span></h4>
+                            Beef Noodles</a> <span class="cash-only-badge"><i class="fa-solid fa-money-bill-1"></i> Cash only</span></h4>
                     <p>Traditional hand-pulled Chinese noodles. Get the <strong>Curry Noodles</strong>, but everything I've had there was good.</p>
                 </li>
                 <li class="guide-list-item" id="89anju">
@@ -261,7 +262,13 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Laura Navarro Lora | My personal favorite tips for life in Munich.</p>
+        <div class="footer-inner">
+            <p>&copy; 2026 Laura Navarro Lora</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/laura-navarro-lora-4a9a7465/">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/laura.n.lora/">Instagram</a></li>
+            </ul>
+        </div>
     </footer>
 
     <!-- Leaflet JS -->
@@ -304,13 +311,13 @@
             const customIcon = L.divIcon({
                 html: `
                     <div class="custom-emoji-marker">
-                        <div class="marker-circle">${loc.emoji}</div>
+                        <div class="marker-circle"></div>
                         <div class="marker-label">${loc.name}</div>
                     </div>
                 `,
                 className: '',
-                iconSize: [40, 60],
-                iconAnchor: [20, 60]
+                iconSize: [40, 40],
+                iconAnchor: [20, 20]
             });
 
             const marker = L.marker(loc.coords, { icon: customIcon }).addTo(map); (window.guideMarkers = window.guideMarkers || {})[loc.id] = marker;
@@ -320,15 +327,15 @@
                 <div class="map-popup">
                     <span class="map-popup-title">${loc.name}</span>
                     <div class="map-popup-buttons">
-                        <a href="#${loc.id}" class="map-btn map-btn-primary">👇 Scroll to details</a>
-                        <a href="${loc.gmaps}" target="_blank" class="map-btn map-btn-secondary">🗺️ View on Google Maps</a>
+                        <a href="#${loc.id}" class="map-btn map-btn-primary">Details</a>
+                        <a href="${loc.gmaps}" target="_blank" class="map-btn map-btn-secondary">Google Maps</a>
                     </div>
                 </div>
             `;
 
             marker.bindPopup(popupContent, {
                 closeButton: false,
-                offset: [0, -40]
+                offset: [0, -16]
             });
 
             // Center on click
