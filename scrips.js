@@ -174,3 +174,12 @@ window.addEventListener("load", () => {
         (text || heading).after(btn);
     });
 });
+
+
+/* --- Email: kept out of the HTML source so scrapers don't pick it up --- */
+// Only the printed resume shows it, so it is filled in right before printing.
+window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("[data-mail-user]").forEach(el => {
+        el.textContent = `${el.dataset.mailUser}@${el.dataset.mailHost}`;
+    });
+});
