@@ -1890,7 +1890,7 @@ footer {
     margin-bottom: 1rem !important;
   }
 
-  .print-header h1 {
+  .print-header .print-name {
     font-family: var(--font-ui);
     font-size: 20pt !important;
     font-weight: 600 !important;

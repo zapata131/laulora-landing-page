@@ -15,8 +15,19 @@ const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 const systemTheme = () => (systemDark.matches ? "dark" : "light");
 const initialTheme = localStorage.getItem("theme") || systemTheme();
 
+let kawaiiFontLoaded = false;
+function ensureKawaiiFont(theme) {
+    if (theme !== "kawaii" || kawaiiFontLoaded) return;
+    kawaiiFontLoaded = true;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap";
+    document.head.appendChild(link);
+}
+
 html.setAttribute("data-theme", initialTheme);
 updateThemeIcon(initialTheme);
+ensureKawaiiFont(initialTheme);
 
 // Keep following the device while the visitor hasn't picked a theme themselves
 systemDark.addEventListener("change", () => {
@@ -41,6 +52,7 @@ if (themeToggle) {
         html.setAttribute("data-theme", newTheme);
         localStorage.setItem("theme", newTheme);
         updateThemeIcon(newTheme);
+        ensureKawaiiFont(newTheme);
         track("theme_change", { theme: newTheme, source: "toggle" });
     });
 }
@@ -73,6 +85,7 @@ if (easterEgg) {
 
         html.setAttribute("data-theme", newTheme);
         updateThemeIcon(newTheme);
+        ensureKawaiiFont(newTheme);
         track("theme_change", { theme: newTheme, source: "easter_egg" });
     });
 }

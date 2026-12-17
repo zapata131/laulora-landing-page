@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /404.shtml
+Disallow: /munich-tips.html
+
+Sitemap: https://laulora.com/sitemap.xml
