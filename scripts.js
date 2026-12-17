@@ -4,6 +4,7 @@
  */
 
 /* --- Theme Management --- */
+const track = (name, params) => { if (typeof gtag === "function") gtag("event", name, params); };
 const themeToggle = document.getElementById("theme-toggle");
 const html = document.documentElement;
 const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
@@ -40,6 +41,7 @@ if (themeToggle) {
         html.setAttribute("data-theme", newTheme);
         localStorage.setItem("theme", newTheme);
         updateThemeIcon(newTheme);
+        track("theme_change", { theme: newTheme, source: "toggle" });
     });
 }
 
@@ -71,6 +73,7 @@ if (easterEgg) {
 
         html.setAttribute("data-theme", newTheme);
         updateThemeIcon(newTheme);
+        track("theme_change", { theme: newTheme, source: "easter_egg" });
     });
 }
 
@@ -184,6 +187,7 @@ window.addEventListener("load", () => {
             mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
             map.setView(marker.getLatLng(), Math.max(map.getZoom(), window.guideFocusZoom || 15), { animate: true });
             marker.openPopup();
+            track("munich_map_focus", { place_id: id, page: location.pathname });
         });
         const text = heading.parentElement === item ? item.querySelector(":scope > p") : null;
         (text || heading).after(btn);
@@ -197,6 +201,7 @@ window.addEventListener("beforeprint", () => {
     document.querySelectorAll("[data-mail-user]").forEach(el => {
         el.textContent = `${el.dataset.mailUser}@${el.dataset.mailHost}`;
     });
+    track("resume_print", { page: location.pathname });
 });
 
 // Contact page: the address is only written into the page when someone asks for it.
@@ -210,5 +215,6 @@ if (mailReveal) {
         link.textContent = address;
         document.getElementById("mail-slot").replaceChildren(link);
         mailReveal.remove();
+        track("contact_email_reveal");
     });
 }
